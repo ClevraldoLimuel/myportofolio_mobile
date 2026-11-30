@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/experience_form.dart';
+import 'package:myportofolio_mobile/screens/experience_list_screen.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/screens/project_form.dart';
+import 'package:myportofolio_mobile/screens/project_list_screen.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
@@ -56,21 +58,51 @@ class LeftDrawer extends StatelessWidget {
             // Navigasi ke halaman tambah proyek
             onTap: () {
               Navigator.pop(context);
+              if (isLoggedIn) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ProjectFormPage()),
+                );
+              } else {
+                ensureLoggedIn(context);
+              }
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.article_outlined),
+            title: const Text('View Projects'),
+            // Navigasi ke halaman tambah proyek
+            onTap: () {
+              Navigator.pop(context);
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => ProjectFormPage()),
+                MaterialPageRoute(builder: (context) => ProjectListScreen()),
               );
             },
           ),
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
             title: const Text('Add Experience'),
-            // Navigasi ke halaman tambah proyek
+            onTap: () {
+              Navigator.pop(context);
+              if (isLoggedIn) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ExperienceFormPage()),
+                );
+              } else {
+                ensureLoggedIn(context);
+              }
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.yard_outlined),
+            title: const Text('View Experiences'),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => ExperienceFormPage()),
+                MaterialPageRoute(builder: (context) => ExperienceListScreen()),
               );
             },
           ),

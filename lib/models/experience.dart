@@ -9,9 +9,9 @@ class Experience {
     required this.title,
     required this.description,
     required this.category,
-    required this.started_at,
+    required this.startedAt,
 
-    required this.ended_at,
+    required this.endedAt,
     required this.thumbnail,
     this.id,
   });
@@ -25,10 +25,10 @@ class Experience {
 
   final String description;
   final String category;
-  final String started_at;
+  final String startedAt;
 
   @JsonKey(defaultValue: '')
-  final String ended_at;
+  final String? endedAt;
   final String thumbnail;
 
   Map<String, dynamic> toJson() => _$ExperienceToJson(this);
